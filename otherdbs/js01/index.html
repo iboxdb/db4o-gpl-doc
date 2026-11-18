@@ -15,6 +15,28 @@
         var test3 = null;
         var run_script = null;
     </script>
+
+    <script type="module">
+        /*
+        Some Servers return *.js as "content-type text/plain"
+        Some Browsers only accept "content-type text/javascript or application/javascript" as javascript 
+        and throwing error "Expected module script, but responded 'text/plain'"
+        
+        the next running fine after cleaning cache.
+        $ jwebserver
+        $ npx http-server -c-1 -p8000
+        */
+        /* ************************
+        python -m http.server has the right definition
+          types_map = _types_map_default = {
+            '.js'     : 'text/javascript',
+          }
+        but in some OS, the guess_type(self, path) method not use it, 
+        due to the OS setting.
+        the OS setting is to help Editor to open file, not for Web HTTP.
+        */
+    </script>
+
     <script type="module">
         import { main as _main } from './teavm/classes.js';
         main = _main;

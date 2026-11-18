@@ -58,7 +58,10 @@ class OpfsBStream {
 
 // ===== Opfs VM =====
 import { InitWasmDatabaseConfigObject } from "./teavm/classes.js";
-const { DBHelper, DBWasm } = InitWasmDatabaseConfigObject(new OpfsDatabaseConfig());
+const initObj = InitWasmDatabaseConfigObject(new OpfsDatabaseConfig());
+const DBHelper = initObj.DBHelper.bind(initObj);
+const DBWasm   = initObj.DBWasm.bind(initObj);
+
 
 function db_echo(obj) {
 	return DBHelper().echo(obj);

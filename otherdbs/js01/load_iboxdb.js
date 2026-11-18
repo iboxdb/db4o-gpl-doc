@@ -72,7 +72,9 @@ class WasmBStream {
 
 // ===== JavaScript VM =====
 import { InitWasmDatabaseConfigObject } from "./teavm/classes.js";
-const { DBHelper, DBWasm } = InitWasmDatabaseConfigObject(new WasmDatabaseConfig());
+const initObj = InitWasmDatabaseConfigObject(new WasmDatabaseConfig());
+const DBHelper = initObj.DBHelper.bind(initObj);
+const DBWasm   = initObj.DBWasm.bind(initObj);
 
 // ===== export functions =====
 export function db_echo(obj) {
