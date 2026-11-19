@@ -69,6 +69,9 @@ export class JsBoxAsync {
         let w = await this.#init();
         let o = await worker_call(w, this.open.name, arguments);
         if (o != this.open.name) {
+            w.terminate();
+            JsBoxAsync.backends[this.#addr] = undefined;
+            this.#addr = 0;
             //can't apply old data to new index.
             throw new Error(o.toString());
         }
