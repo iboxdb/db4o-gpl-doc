@@ -47,7 +47,7 @@ class WasmBStream {
 	}
 
 	Write(position, buffer, offset, count) {
-		let fmax = position + count + 8n;
+		let fmax = position + count;
 		if (this.int8View.length < fmax) {
 			this.SetLength(fmax);
 		}
