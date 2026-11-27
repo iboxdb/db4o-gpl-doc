@@ -141,7 +141,7 @@ export async function test3() {
     watch = (Date.now() - begin) / 1000
     watch = Math.max(watch, 1)
     print(`Replace-2 AVG: ${nf(total / watch)}`)
-    fc = await js.count("from table where id>? & id<?", -100000001n, 100000001n)
+    fc = await js.count("from table where id>? & id<? limit 0,99999999", -100000001, 100000001)
     print(`Count     : ${nf(fc)}`)
 
 

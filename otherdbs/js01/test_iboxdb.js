@@ -139,7 +139,7 @@ export function test2() {
     watch = (Date.now() - begin) / 1000
     watch = Math.max(watch, 1)
     print(`Replace-2 AVG: ${nf(total / watch)}`)
-    fc = js.count("from table where id>? & id<?", -100000001n, 100000001n)
+    fc = js.count("from table where id>? & id<? limit 0 , 999999999", -100000001, 100000001)
     print(`Count     : ${nf(fc)}`)
 
     for (let i = 1; i < total + 1; i++) {
